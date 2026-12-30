@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MiniSplitwise.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+07ee849483d8f7fdce265b7656e80775962783ae")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ed74f51868bee7793ecd57a9b60c3d07ccf35cf9")]
 [assembly: System.Reflection.AssemblyProductAttribute("MiniSplitwise.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MiniSplitwise.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

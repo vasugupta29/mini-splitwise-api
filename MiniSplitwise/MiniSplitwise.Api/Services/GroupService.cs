@@ -84,13 +84,16 @@ namespace MiniSplitwise.Api.Services
 
         public async Task<GroupResponseDto?> UpdateAsync(int id, GroupUpdateDto dto, CancellationToken ct = default)
         {
-            var group = await _groupRepository.GetByIdAsync(id, ct);
+            var group = await _groupRepository.GetByIdBasicAsync(id, ct);
             if (group is null)
                 return null;
+
             group.Name = dto.Name?.Trim() ?? group.Name;
-            group.Description = dto.Description?.Trim() ?? group.Description;
+            group.Description = dto.Description?.Trim();
             await _groupRepository.SaveChangesAsync(ct);
-            return MapToDto(group);
+
+            var updated = await _groupRepository.GetByIdAsync(id, ct);
+            return MapToDto(updated!);
         }
 
         public async Task<List<GroupMemberDto>?> GetMembersAsync(int groupId, CancellationToken ct = default)
@@ -147,13 +150,11 @@ namespace MiniSplitwise.Api.Services
 
         public async Task<bool> RemoveMemberAsync(int groupId, int userId, CancellationToken ct = default)
         {
-            var group = await _groupRepository.GetByIdAsync(groupId, ct);
-            if (group is null)
-                return false;
-            var member = group.Members.FirstOrDefault(m => m.UserId == userId);
+            var member = await _groupRepository.GetMemberAsync(groupId, userId, ct);
             if (member is null)
                 return false;
-            group.Members.Remove(member);
+
+            _groupRepository.RemoveMember(member);
             await _groupRepository.SaveChangesAsync(ct);
             return true;
         }

@@ -22,7 +22,7 @@ public class GroupServiceTests
     }
 
     [Fact]
-    public async Task Create_WithValidCreatorAndMembers_ReturnsGroupWithMenbers()
+    public async Task Create_WithValidCreatorAndMembers_ReturnsGroupWithMembers()
     {
         //Arrange
         var dto = new GroupCreateDto
